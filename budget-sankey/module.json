@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 1,
+  "id": "budget-sankey",
+  "name": "Budget-Sankey",
+  "version": "1.0.0",
+  "description": "Monatliche Geldflüsse nach Einnahmen, Ausgaben und Unterkategorien mit Kontofilter und optionaler Vorschau.",
+  "entry": "index.js",
+  "style": "style.css",
+  "icon": "chart-no-axes-combined",
+  "accent": "#11786D",
+  "menu": { "show": true, "label": "Budget-Sankey", "labelKey": "menu", "icon": "chart-no-axes-combined", "order": 101 },
+  "page": { "composition": "data", "width": "wide" },
+  "i18n": { "defaultLocale": "de" },
+  "capabilities": { "permissions": { "module": { "label": "Budget-Sankey", "labelKey": "menu", "icon": "chart-no-axes-combined" } } }
+}
