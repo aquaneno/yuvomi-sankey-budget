@@ -1,6 +1,17 @@
-# Budget-Sankey 1.0.0 für Yuvomi
+# Budget-Sankey 1.1.0 für Yuvomi
 
 Als Admin unter Einstellungen → Module → Eigenes Modul hinzufügen das ZIP unverändert hochladen, anschließend Budget-Sankey aktivieren. Mitglieder benötigen Leserechte für Budget und Budget-Sankey. Voraussetzung für den Web-Upload sind MODULES_ALLOW_WEB_INSTALL=true und ein beschreibbarer, dauerhaft eingebundener Modulordner. Alternativ den Ordner budget-sankey in das als /app/modules eingebundene Verzeichnis kopieren. Keine zusätzlichen Container, Schlüssel oder externen Bibliotheken erforderlich.
+
+## Drei Stufen ab Version 1.1.0
+
+Unter **Gliederung** stehen neben den bisherigen Ansichten zwei neue Optionen zur Wahl.
+
+- **3 Stufen · Ausgaben** zeigt Einnahmen → Ausgabenkategorien → Unterkategorien. Beispielsweise verzweigt Wohnen in Miete und Strom.
+- **3 Stufen · Einnahmen** zeigt Unterkategorien → Einnahmekategorien → Ausgaben.
+
+Die Unterkategorien stehen gruppiert neben der zugehörigen Hauptkategorie. Buchungen ohne Zuordnung erscheinen unter „Ohne Unterkategorie“. Überschuss und Fehlbetrag erhalten keine künstlichen Unterkategorien. Auf kleinen Bildschirmen lässt sich die Grafik seitlich verschieben. Die aufklappbare Liste zeigt alle Namen vollständig.
+
+Zum Aktualisieren denselben Modulordner oder das neue ZIP auswählen, das Ersetzen bestätigen und das Modul erneut aktivieren.
 
 ## Auswertung
 

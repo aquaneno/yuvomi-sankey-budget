@@ -25,3 +25,7 @@
 .bs-lists details[open] summary::before {content:'−'}
 .bs-lists details>div {padding:6px 0 10px 20px;font-size:.9rem}
 .bs-lists :is(summary,details>div)>:last-child {margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bs-root .bs-result {min-width:0; max-width:100%}
+.bs-root .bs-tree {overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
+.bs-root .bs-tree svg {min-width:760px}
+.bs-root .bs-tree:focus-visible {outline:2px solid #118578;outline-offset:2px}

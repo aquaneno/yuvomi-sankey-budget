@@ -1,7 +1,7 @@
 import { api } from '/api.js';
 import { esc } from '/utils/html.js';
 import { aggregate } from './flows.js';
-import { chart } from './chart.js';
+import { chart, hierarchy } from './chart.js';
 
 export async function render(container,{signal}) {
   const now=new Date();
@@ -13,7 +13,7 @@ export async function render(container,{signal}) {
         <label>Monat<input name="month" type="month" required value="${current}"></label>
         <label hidden>Ansicht<select name="scope"><option value="mine">Mein Budget</option><option value="household">Haushalt</option></select></label>
         <label>Konto<select name="account"></select></label>
-        <label>Gliederung<select name="level"><option value="main">Kategorien</option><option value="sub">Unterkategorien</option></select></label>
+        <label>Gliederung<select name="level"><option value="main">Kategorien</option><option value="sub">Unterkategorien</option><option value="tree">3 Stufen · Ausgaben</option><option value="income">3 Stufen · Einnahmen</option></select></label>
         <button type="button">Aktualisieren</button>
       </div>
       <label class="bs-switch"><input name="pending" type="checkbox"> Erwartete Zahlungen einbeziehen</label>
@@ -55,14 +55,19 @@ export async function render(container,{signal}) {
         <summary><span>${esc(g.name)}</span><b>${esc(money(g.value))}</b></summary>
         ${g.subs.map(s=>`<div><span>${esc(s.name)}</span><span>${esc(money(s.value))}</span></div>`).join('')}
       </details>`).join('') || 'Keine Buchungen'}</section>`).join('');
+    const tree=level.value==='tree' || level.value==='income';
     result.innerHTML=`<div class="bs-metrics">${summaries}</div>
-      <div class="bs-plot"></div>
+      <div class="bs-plot ${tree?'bs-tree':''}" ${tree?'tabindex="0" role="region" aria-label="Dreistufige Ansicht"':''}></div>
+      <p class="bs-hint" hidden>Zum Anzeigen aller drei Stufen seitlich wischen oder mit den Pfeiltasten scrollen.</p>
       <p>Die Bandbreite entspricht dem Betrag. Umbuchungen sind ausgeschlossen. Der Saldo gleicht die beiden Seiten aus.</p>
       <div class="bs-lists">${lists}</div>`;
     const plot=el('.bs-plot');
     draw=()=>{
       previousWidth=result.clientWidth;
-      plot.innerHTML=chart(model,money,level.value==='sub',plot.clientWidth);
+      plot.innerHTML=tree
+        ? hierarchy(model,money,plot.clientWidth,level.value==='income')
+        : chart(model,money,level.value==='sub',plot.clientWidth);
+      el('.bs-hint').hidden=!tree || plot.clientWidth>=760;
     };
     draw();
   }
